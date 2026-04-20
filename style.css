@@ -1,0 +1,1164 @@
+/* 
+  NOTA DE ESCUELA - VARIABLES CSS (Sistema de Diseño):
+  Aquí guardamos colores, tipografías y medidas en "variables" (empiezan con --). 
+  Esto nos permite usarlas en todo el archivo y si queremos cambiar un color principal, 
+  ¡solo lo cambiamos aquí y se actualiza en toda la página!
+*/
+/* ===== CSS VARIABLES (SCALABLE DESIGN SYSTEM) ===== */
+:root {
+    /* ===== COLORES PRINCIPALES ===== */
+    --color-primary: hsl(190, 100%, 44%); /* Color principal de la marca (Cian). Se usa en botones primarios y enlaces. */
+    --color-primary-light: hsl(190, 100%, 58%); /* Versión más clara del color principal para variaciones o efectos de hover (pasar el mouse). */
+    --color-primary-dark: hsl(190, 100%, 32%); /* Versión más oscura del color principal para mayor contraste. */
+    --color-secondary: hsl(38, 40%, 60%); /* Color secundario (Dorado/Arena). Usado en detalles que resaltan. */
+    --color-accent: hsl(35, 95%, 72%); /* Color de acento (Durazno). Ideal para insignias o subrayados decorativos. */
+
+    /* ===== COLORES NEUTRALES ===== */
+    --color-dark: hsl(210, 10%, 28%); /* Color gris oscuro principal, usado casi siempre para textos para que sea fácil de leer (en lugar de negro puro). */
+    --color-gray-dark: hsl(215, 15%, 52%); /* Gris medio para textos secundarios o subtítulos. */
+    --color-gray: hsl(215, 12%, 68%); /* Gris claro para íconos u otros elementos menos relevantes de la interfaz. */
+    --color-gray-light: hsl(215, 18%, 88%); /* Gris muy claro usado para bordes finos o separadores de secciones. */
+    --color-light: hsl(215, 20%, 96%); /* Fondo alternativo súper claro para dar respiro entre secciones blancas. */
+    --color-white: hsl(0, 0%, 100%); /* Blanco absoluto para el fondo principal de la página y texto sobre el hero (portada). */
+
+    /* ===== DEGRADADOS Y TRANSPARENCIAS ===== */
+    --gradient-primary: var(--color-primary); /* Base sólida para usar en lugar de un degradado. */
+    --gradient-overlay: rgba(0, 180, 210, 0.72); /* Filtro translúcido (con opacidad del 72%) para poner sobre imágenes. */
+
+    /* ===== TIPOGRAFÍA (FUENTES) ===== */
+    --font-primary: 'Outfit', sans-serif; /* Familia de texto (fuente) usada para la mayor parte del texto normal (párrafos). */
+    --font-heading: 'Playfair Display', serif; /* Fuente elegante usada para títulos y subtítulos llamativos. */
+
+    /* ===== ESPACIADOS (Márgenes y Rellenos) ===== */
+    --spacing-xs: 0.5rem; /* Espaciado extra pequeño (aprox 8px). Se usa para separar iconitos de textos. */
+    --spacing-sm: 1rem; /* Espaciado pequeño (aprox 16px). Distancia estándar entre párrafos o interiores de botones. */
+    --spacing-md: 2rem; /* Espaciado mediano (aprox 32px). Separa elementos más grandes en el layout. */
+    --spacing-lg: 4rem; /* Espaciado grande (aprox 64px). Usado normalmente como padding interior de secciones menores. */
+    --spacing-xl: 6rem; /* Espaciado extra grande (aprox 96px). Separa las secciones completas (Hero, About, Módulos). */
+
+    /* ===== BORDES REDONDEADOS ===== */
+    --radius-sm: 8px; /* Redondeo sutil, usado para botones e inputs de formularios. */
+    --radius-md: 16px; /* Redondeo intermedio, muy popular para redondear las tarjetas de servicios/destinos. */
+    --radius-lg: 24px; /* Redondeo agresivo para grandes cajas de contenido. */
+
+    /* ===== SOMBRAS ===== */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para barras fijas (navbar). */
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1); /* Sombra regular para separar tarjetas flotantes del fondo. */
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15); /* Sombra fuerte, la usamos mucho cuando pasas el mouse por encima de un botón o tarjeta. */
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2); /* Sombra inmensa para destacar imágenes gigantes importantes. */
+
+    /* ===== TRANSICIONES (Animaciones suaves) ===== */
+    --transition-fast: 200ms ease; /* Transición muy rápida (200 milisegundos). Para efectos de color en enlaces. */
+    --transition-normal: 300ms ease; /* Transición estándar (300 ms). Se usa para abrir menús o transformar cajas. */
+    --transition-slow: 500ms ease; /* Transición lenta (500 ms). Ideal para agrandamientos dramáticos de imágenes dentro de tarjetas. */
+}
+
+/* 
+  NOTA DE ESCUELA - RESET Y ESTILOS BASE:
+  El asterisco (*) selecciona TODOS los elementos de la página. 
+  Aquí quitamos los márgenes (margin) y rellenos (padding) que los navegadores 
+  ponen por defecto, para tener control total desde cero. 
+  `box-sizing: border-box` hace que los bordes y paddings no aumenten el tamaño de las cajas.
+*/
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-dark);
+    background-color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 
+  NOTA DE ESCUELA - CLASES DE UTILIDAD:
+  Son clases genéricas que reutilizamos en diferentes partes de la página.
+  Por ejemplo, la clase ".container" asegura que todo el contenido quede centrado y no sea demasiado ancho.
+*/
+/* ===== UTILITY CLASSES ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.gradient-text {
+    color: var(--color-secondary);
+}
+
+/* 
+  NOTA DE ESCUELA - BARRA DE NAVEGACIÓN (Navbar):
+  Aquí le damos estilo al menú de arriba. Le ponemos "position: fixed" para que
+  se quede pegado arriba de la pantalla al hacer scroll.
+*/
+/* ===== NAVIGATION ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-normal);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.logo-icon img {
+    height: 40px;
+    width: auto;
+}
+
+/* Hide dark logo by default; shown only via prefers-color-scheme: dark */
+.logo-dark {
+    display: none;
+}
+
+.navbar .logo-icon img {
+    height: 60px;
+}
+
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--color-dark);
+    transition: var(--transition-fast);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: var(--transition-normal);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.btn-primary-nav {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+}
+
+.btn-primary-nav::after {
+    display: none;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--color-dark);
+    border-radius: 2px;
+    transition: var(--transition-fast);
+}
+
+/* 
+  NOTA DE ESCUELA - SECCIÓN HERO (Portada principal):
+  "min-height: 100vh" hace que ocupe todo el alto de la pantalla (100% del Viewport Height).
+  Aquí ponemos la imagen de fondo y el título enorme para llamar la atención.
+*/
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+.hero-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 42, 50, 0.62);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--color-white);
+    max-width: 900px;
+    z-index: 1;
+}
+
+.hero-title-small {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: var(--spacing-sm);
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero-title-large {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.hero-title-large:first-of-type {
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+.hero-title-large:last-of-type {
+    animation: fadeInUp 0.8s ease 0.4s backwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin: var(--spacing-md) 0;
+    opacity: 0.95;
+    animation: fadeInUp 0.8s ease 0.6s backwards;
+}
+
+.hero-cta {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+    animation: fadeInUp 0.8s ease 0.8s backwards;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all var(--transition-normal);
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--color-white);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--color-white);
+    animation: fadeInUp 0.8s ease 1s backwards;
+}
+
+.scroll-indicator span {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-left: 2px solid var(--color-white);
+    border-bottom: 2px solid var(--color-white);
+    transform: rotate(-45deg);
+    margin: 0 auto;
+    /* animation removed */
+}
+
+/* 
+  NOTA DE ESCUELA - ESTILOS GENERALES PARA SECCIONES:
+  Todas las secciones tendrán un espacio grande (padding) arriba y abajo 
+  para que la página respire y no quede todo amontonado.
+*/
+/* ===== SECTIONS ===== */
+section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-lg);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-dark);
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-gray);
+}
+
+/* 
+  NOTA DE ESCUELA - TARJETAS DE DESTINOS:
+  Usamos "display: grid" para crear una cuadrícula donde las tarjetas 
+  se acomodan solas. Le damos bordes redondeados y una sombra para que parezcan tarjetas físicas.
+  También hay animaciones "hover" (cuando pasas el mouse por encima).
+*/
+/* ===== DESTINATIONS ===== */
+.destinations {
+    background: var(--color-light);
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.destination-card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+}
+
+.destination-image {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+.destination-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.destination-card:hover .destination-image img {
+    transform: scale(1.1);
+}
+
+.destination-overlay {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+}
+
+.destination-tag {
+    background: rgba(255, 255, 255, 0.95);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.destination-content {
+    padding: var(--spacing-md);
+}
+
+.destination-name {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.destination-description {
+    color: var(--color-gray);
+    margin-bottom: var(--spacing-md);
+}
+
+.destination-details {
+    list-style: none;
+    margin-bottom: var(--spacing-md);
+}
+
+.destination-details li {
+    font-size: 0.95rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.destination-details li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.destination-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-gray-light);
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-primary);
+}
+
+.duration {
+    color: var(--color-gray);
+    font-size: 0.9rem;
+}
+
+/* 
+  NOTA DE ESCUELA - SECCIÓN DE SERVICIOS:
+  Cambiamos los íconos para que primero se vean sin color (grayscale), 
+  y cuando pasas el mouse por encima de la tarjeta, recuperan su color.
+*/
+/* ===== SERVICES ===== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.service-card {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-md);
+    border: 2px solid transparent;
+}
+
+.service-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    filter: grayscale(0.3);
+    transition: var(--transition-normal);
+}
+
+.service-card:hover .service-icon {
+    filter: grayscale(0);
+}
+
+.service-title {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-dark);
+}
+
+.service-description {
+    color: var(--color-gray);
+    line-height: 1.7;
+}
+
+/* 
+  NOTA DE ESCUELA - SECCIÓN NOSOTROS (About):
+  Cambiamos el fondo a un color sólido y el texto a blanco para contrastar
+  con la sección anterior. También usamos "grid" para poner el texto al lado de la imagen.
+*/
+/* ===== ABOUT ===== */
+.about {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.about-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.95;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.feature-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(10px);
+}
+
+.feature-number {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.feature-label {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.about-image {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 
+  NOTA DE ESCUELA - FORMULARIO DE CONTACTO:
+  Le damos a las casillas de texto (inputs) sus bordes, su color de fondo 
+  y hacemos que cuando les des clic (focus) cambien de color.
+*/
+/* ===== CONTACT FORM ===== */
+.contact {
+    background: var(--color-light);
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.contact-form {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.875rem var(--spacing-sm);
+    border: 2px solid var(--color-gray-light);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    transition: var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.checkbox-group {
+    margin: var(--spacing-md) 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+.form-message {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-weight: 600;
+    display: none;
+}
+
+.form-message.success {
+    background: hsl(140, 70%, 95%);
+    color: hsl(140, 70%, 35%);
+    border: 1px solid hsl(140, 70%, 80%);
+    display: block;
+}
+
+.form-message.error {
+    background: hsl(0, 70%, 95%);
+    color: hsl(0, 70%, 40%);
+    border: 1px solid hsl(0, 70%, 80%);
+    display: block;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.info-card {
+    background: var(--color-white);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.info-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-dark);
+}
+
+.info-card p {
+    color: var(--color-gray);
+}
+
+/* 
+  NOTA DE ESCUELA - PIE DE PÁGINA (Footer):
+  Estilos oscuros con texto blanco. Aquí configuramos también cómo se 
+  alinean los enlaces y los logotipos de redes sociales.
+*/
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--color-dark);
+    color: var(--color-white);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-description {
+    opacity: 0.8;
+    line-height: 1.7;
+}
+
+.footer-section h4 {
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.2rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.footer-links a {
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--color-primary-light);
+    padding-left: 5px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.social-link {
+    opacity: 0.8;
+    transition: var(--transition-fast);
+}
+
+.social-link:hover {
+    opacity: 1;
+    color: var(--color-primary-light);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+}
+
+/* ===== DARK THEME (follows OS / device setting) ===== */
+@media (prefers-color-scheme: dark) {
+
+    /* ── Navbar logo swap (footer always shows logoblanco) ── */
+    .logo-light {
+        display: none !important;
+    }
+
+    .logo-dark {
+        display: block !important;
+    }
+
+    /* ── Hero subtitle & scroll label ── */
+    .hero-subtitle,
+    .scroll-indicator span {
+        color: #ffffff;
+        opacity: 1;
+    }
+
+    /* ── Hero buttons: borderless, same feel as light theme ── */
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        border: none;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--color-primary);
+    }
+
+    /* ── Force white text everywhere ── */
+    body,
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    span,
+    li,
+    a,
+    label {
+        color: inherit;
+    }
+
+    p,
+    .about-description,
+    .section-subtitle,
+    .service-description,
+    .feature-label,
+    .footer-description,
+    .footer-bottom {
+        color: hsl(215, 15%, 78%);
+    }
+
+    .footer-links a,
+    .social-link {
+        color: hsl(215, 12%, 72%);
+    }
+
+    .footer-section h4 {
+        color: #e6edf3;
+    }
+
+    :root {
+        --color-dark: #e6edf3;
+        /* main text → light */
+        --color-gray-dark: hsl(215, 15%, 65%);
+        --color-gray: hsl(215, 12%, 50%);
+        --color-gray-light: hsl(215, 15%, 22%);
+        /* borders / dividers */
+        --color-light: #0d1f2d;
+        /* section alt bg     */
+        /* --color-white kept as real white so hero/about text stays white */
+
+        /* Stronger shadows in dark mode */
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
+        --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ── Body ── */
+    body {
+        background-color: #0d1117;
+        color: #e6edf3;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+        background: rgba(13, 17, 23, 0.96);
+        border-bottom: 1px solid rgba(0, 200, 224, 0.1);
+    }
+
+    .nav-link {
+        color: #e6edf3;
+    }
+
+    .mobile-menu-toggle span {
+        background: #e6edf3;
+    }
+
+    /* ── Mobile nav panel ── */
+    .nav-menu {
+        background: rgba(13, 17, 23, 0.98);
+    }
+
+    .nav-menu li {
+        border-bottom-color: hsl(215, 15%, 20%);
+    }
+
+    /* ── Hero overlay — slightly deeper ── */
+    .hero-background::after {
+        background: rgba(0, 8, 18, 0.72);
+    }
+
+    /* ── Destination cards ── */
+    .destination-card {
+        background: #161b22;
+        border: 1px solid rgba(0, 200, 224, 0.12);
+    }
+
+    .destination-name {
+        color: #e6edf3;
+    }
+
+    .destination-details li {
+        color: hsl(215, 12%, 65%);
+    }
+
+    .destination-info {
+        border-top-color: hsl(215, 15%, 22%);
+    }
+
+    .destination-tag {
+        background: rgba(13, 17, 23, 0.9);
+    }
+
+    /* ── Services ── */
+    .service-card {
+        background: #161b22;
+        border-color: hsl(215, 15%, 22%);
+    }
+
+    .service-card:hover {
+        border-color: var(--color-primary);
+    }
+
+    .service-title {
+        color: #e6edf3;
+    }
+
+    /* ── About section ── */
+    .about {
+        background: #0d2035;
+    }
+
+    /* ── Contact ── */
+    .contact {
+        background: #0d1117;
+    }
+
+    .contact-form {
+        background: #161b22;
+        border: 1px solid hsl(215, 15%, 20%);
+    }
+
+    .form-group label {
+        color: #e6edf3;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        background: #0d1117;
+        border-color: hsl(215, 15%, 22%);
+        color: #e6edf3;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: hsl(215, 12%, 45%);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(0, 200, 224, 0.15);
+    }
+
+    /* select arrow fix for dark bg */
+    .form-group select {
+        color-scheme: dark;
+    }
+
+    /* ── Info cards ── */
+    .info-card {
+        background: #161b22;
+        border: 1px solid hsl(215, 15%, 20%);
+    }
+
+    .info-card h3 {
+        color: #e6edf3;
+    }
+
+    .info-card p {
+        color: hsl(215, 12%, 60%);
+    }
+
+    /* ── Footer ── */
+    .footer {
+        background: #060d14;
+        border-top: 1px solid rgba(0, 200, 224, 0.08);
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+        background: var(--color-primary);
+        color: #ffffff;
+    }
+
+    /* ── Section titles that rely on --color-dark ── */
+    .section-title {
+        color: #e6edf3;
+    }
+
+    /* theme-color for Android chrome in dark mode */
+    :root {
+        color-scheme: dark;
+    }
+}
+
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Removed mobile optimization */
+
+
+
+/* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.4);
+    animation: whatsapp-ping 2s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes whatsapp-ping {
+    0% {
+        transform: scale(1);
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ===== FOOTER LOGO WRAP ===== */
+.footer-logo-wrap {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+}

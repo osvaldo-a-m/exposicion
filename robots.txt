@@ -1,0 +1,22 @@
+# ================================================================
+# robots.txt – Iter Mundus Dream
+# Dominio de prueba: https://www.itermundusdream.com
+# NOTA: Actualizar Sitemap cuando se defina el dominio final
+# ================================================================
+
+User-agent: *
+Allow: /
+
+# Bloquear recursos que no aportan valor SEO
+Disallow: /dashboard/
+Disallow: /admin/
+Disallow: /*.log$
+
+# Rastreadores de IA (opcional, descomentar si se desea bloquear)
+# User-agent: GPTBot
+# Disallow: /
+# User-agent: CCBot
+# Disallow: /
+
+# Sitemap
+Sitemap: https://www.itermundusdream.com/sitemap.xml
